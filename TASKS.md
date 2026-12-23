@@ -7,6 +7,7 @@ Scope rules for every task:
 - Greybox only: primitives, flat colours, no art, no menus beyond what is listed.
 - One venue, 2-4 players, no meta-progression, no shop.
 - Host-authoritative unless a task says otherwise.
+- **All UI uses UI Toolkit (UITK):** UXML for layout, USS for styling, `UIDocument` in the scene. No uGUI: no `Canvas`, no `UnityEngine.UI`, no TextMeshPro UGUI components, no `OnGUI`. This includes the debug panel and the icons above guests (world-space UITK).
 - A task is done only when its **Done when** check passes in a two-client session.
 
 Agents: **NET** networking, **PLAY** player and head, **AI** guests, **GAME** tasks and scoring, **QA** test and build. **ISAK** marks things only the human can do.
@@ -54,7 +55,7 @@ Known limits of the in-house voice for the prototype: no echo cancellation (test
 | ID | Agent | Task | Depends on | Done when |
 |---|---|---|---|---|
 | A1 | AI | Guest agent: host-only NavMesh state machine (wander, idle, watch, follow), low-rate sync to clients. 10 guests, capsules with a face. | V1 | 10 guests wander the house with no visible jitter on clients. |
-| A2 | AI | Guest sight: vision cone, 2-3 raycasts per second against player heads. Suspicion rises while a lifted head is in view. Visible icon above the guest fills up. | A1, P3 | Standing behind a wall or another player blocks the cone. |
+| A2 | AI | Guest sight: vision cone, 2-3 raycasts per second against player heads. Suspicion rises while a lifted head is in view. Visible icon above the guest fills up (world-space UITK; if it costs too much with 10 guests, use a sprite or quad, not uGUI). | A1, P3 | Standing behind a wall or another player blocks the cone. |
 | A3 | AI | "FAKE!": at full suspicion the guest points, plays a loud sting, costs tips and adds to the complaint meter, then cools down. | A2, G3 | Everyone hears the sting and sees who was caught. |
 | A4 | AI | Two guest types: **child** (sees further, follows mascots) and **adult** (shorter sight, stands still more). | A2 | The difference is noticeable without being told. |
 | G1 | GAME | Task card system: draws 4 cards per booking from the four below; each card has a public line and a private detail given to one random player. | N2 | Each client gets the same public cards and different private details. |

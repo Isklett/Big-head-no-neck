@@ -84,6 +84,7 @@ Co-op party game for 2-8 friends: you are carnival mascots in giant papier-mâch
 - Steam P2P and lobbies (Facepunch.Steamworks with its transport).
 - In-house proximity voice: Steam's built-in voice API for capture and compression, relayed through the host, played on a 3D AudioSource per player. Muffle is a low-pass filter on that source, toggled by synced head state.
 - Restricted view: URP full-screen mask with sway, plus comfort settings for motion sickness.
+- UI: UI Toolkit (UXML, USS, `UIDocument`) for everything, including world-space icons above guests. No uGUI. The head's view mask is a render effect, not UI.
 - Guests: host-only NavMesh state machines with low-rate sync and a few raycasts per second.
 - Doorway jams: a simple head collider, no physics joints.
 
