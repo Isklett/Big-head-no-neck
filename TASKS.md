@@ -16,7 +16,7 @@ Agents: **NET** networking, **PLAY** player and head, **AI** guests, **GAME** ta
 
 | ID | Task |
 |---|---|
-| H1 | Connect the PC; create the Unity 6.3 LTS project in `D:\isak\big-head-no-neck` (URP 3D template). |
+| H1 | Connect the PC; create the Unity 6.3 LTS project in `D:\ISAK\Claude\big-head-no-neck` (URP 3D template). |
 | H3 | Have Steam running on two machines with two accounts for testing. The prototype uses Steam's public test app ID 480; no Steamworks account is needed yet. |
 | H4 | Line up 3 groups of 4 testers for days 13-14. |
 
